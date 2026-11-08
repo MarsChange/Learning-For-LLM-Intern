@@ -13,14 +13,14 @@
 Decoder-only LLM 的训练目标：
 
 $$
-p_\theta(x)=\prod_{t=1}^{T}p_\theta(x_t|x_{<t})
+p_\theta(x)=\prod_{t=1}^{T}p_\theta(x_t|x_{\lt t})
 $$
 
 损失函数：
 
 $$
 \mathcal{L}_{\text{CE}}=
--\sum_{t=1}^{T}\log p_\theta(x_t|x_{<t})
+-\sum_{t=1}^{T}\log p_\theta(x_t|x_{\lt t})
 $$
 
 训练时使用 causal mask，保证第 `t` 个位置不能看到未来 token。

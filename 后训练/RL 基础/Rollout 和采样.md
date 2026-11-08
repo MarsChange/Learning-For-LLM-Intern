@@ -60,7 +60,7 @@ importance ratio：
 $$
 \rho_t(\theta)=
 \frac{\pi_\theta(a_t|s_t)}
-\pi_{\theta_{\text{old}}}(a_t|s_t)}
+{\pi_{\theta_{\text{old}}}(a_t|s_t)}
 $$
 
 如果新旧策略差太远，ratio 会极端，训练不稳定。

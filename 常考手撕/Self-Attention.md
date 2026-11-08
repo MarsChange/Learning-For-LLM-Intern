@@ -9,8 +9,8 @@ Q=XW_Q,\quad K=XW_K,\quad V=XW_V
 $$
 
 $$
-\operatorname{Attention}(Q,K,V)=
-\operatorname{softmax}\left(
+\mathrm{Attention}(Q,K,V)=
+\mathrm{softmax}\left(
 \frac{QK^T}{\sqrt{d_k}} + M
 \right)V
 $$

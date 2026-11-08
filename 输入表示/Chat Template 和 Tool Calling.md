@@ -46,7 +46,7 @@ KV Cache 是...
 SFT 时通常只对 assistant 部分计算 loss：
 
 $$
-\mathcal{L}=-\sum_{t\in \text{assistant tokens}}\log p_\theta(y_t|x,y_{<t})
+\mathcal{L}=-\sum_{t\in \text{assistant tokens}}\log p_\theta(y_t|x,y_{\lt t})
 $$
 
 ## Tool Calling 协议

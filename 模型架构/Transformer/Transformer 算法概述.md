@@ -216,7 +216,7 @@ Decoder-only 并不是在所有任务上都绝对优于 Encoder 或 Encoder-Deco
 Decoder-only 只需要 next-token prediction：
 
 $$
-p(x)=\prod_{t=1}^{T}p(x_t|x_{<t})
+p(x)=\prod_{t=1}^{T}p(x_t|x_{\lt t})
 $$
 
 互联网上的文本、代码、对话、网页、论文都可以直接转成“预测下一个 token”的训练样本。相比需要构造 source-target 对的 seq2seq 训练，数据规模化更直接。
@@ -268,7 +268,7 @@ Decoder-only LLM 通常使用 next-token prediction：
 
 $$
 \mathcal{L}_{\text{CE}}=
--\sum_{t=1}^{T}\log p_\theta(x_t \mid x_{<t})
+-\sum_{t=1}^{T}\log p_\theta(x_t \mid x_{\lt t})
 $$
 
 训练时可以并行计算所有位置的 logits，因为 causal mask 已经阻止第 `t` 个位置看到未来 token。推理时必须逐 token 生成，因为第 `t+1` 个 token 取决于第 `t` 个 token 的实际采样结果。

@@ -5,7 +5,7 @@
 Softmax 把一组 logits 变成概率分布。手撕时重点是数值稳定：
 
 $$
-\operatorname{softmax}(x_i)=
+\mathrm{softmax}(x_i)=
 \frac{\exp(x_i-\max(x))}
 {\sum_j \exp(x_j-\max(x))}
 $$

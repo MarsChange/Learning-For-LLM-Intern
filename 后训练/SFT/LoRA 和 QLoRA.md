@@ -32,7 +32,7 @@ SFT（Supervised Fine-Tuning）用高质量指令数据继续训练模型，让�
 SFT 的核心损失通常仍是 next-token cross entropy，但只对 assistant 部分计算 loss：
 
 $$
-\mathcal{L}_{\text{SFT}}=-\sum_{t\in \text{assistant tokens}}\log p_\theta(y_t\mid x,y_{<t})
+\mathcal{L}_{\text{SFT}}=-\sum_{t\in \text{assistant tokens}}\log p_\theta(y_t\mid x,y_{\lt t})
 $$
 
 如果对 user/system token 也算 loss，模型会被训练去“复读用户输入”，通常不是我们想要的。

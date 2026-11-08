@@ -5,8 +5,8 @@
 分类交叉熵通常等价于：
 
 $$
-\operatorname{CrossEntropy}(\text{logits}, y)
-=-\log \operatorname{softmax}(\text{logits})_y
+\mathrm{CrossEntropy}(\text{logits}, y)
+=-\log \mathrm{softmax}(\text{logits})_y
 $$
 
 手撕时不要先显式算 softmax 再取 log，推荐使用稳定的 log-sum-exp：
@@ -16,7 +16,7 @@ z_i = \text{logits}_i-\max_j(\text{logits}_j)
 $$
 
 $$
-\log \operatorname{softmax}_i
+\log \mathrm{softmax}_i
 = z_i-\log\sum_j \exp(z_j)
 $$
 

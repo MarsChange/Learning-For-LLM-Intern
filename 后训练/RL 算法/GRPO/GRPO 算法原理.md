@@ -63,8 +63,8 @@ token-level importance ratio：
 
 $$
 \rho_{i,t}(\theta)=
-\frac{\pi_\theta(o_{i,t}|q,o_{i,<t})}
-{\pi_{\theta_{\text{old}}}(o_{i,t}|q,o_{i,<t})}
+\frac{\pi_\theta(o_{i,t}|q,o_{i,\lt t})}
+{\pi_{\theta_{\text{old}}}(o_{i,t}|q,o_{i,\lt t})}
 $$
 
 PPO-style clipped objective：

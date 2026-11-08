@@ -30,8 +30,8 @@ LLM reasoning RL 中，reward 往往是整条回答级别的：
 
 $$
 \rho_{i,t}=
-\frac{\pi_\theta(y_{i,t}|x,y_{i,<t})}
-{\pi_{\theta_{\text{old}}}(y_{i,t}|x,y_{i,<t})}
+\frac{\pi_\theta(y_{i,t}|x,y_{i,\lt t})}
+{\pi_{\theta_{\text{old}}}(y_{i,t}|x,y_{i,\lt t})}
 $$
 
 问题是：单个 token 的概率波动可能很大，尤其在长序列、MoE 路由变化、训练/推理引擎精度差异时，token-level ratio 噪声会污染整条 response 的学习信号。
@@ -87,8 +87,8 @@ s_i(\theta)=
 \frac{1}{|y_i|}
 \sum_{t=1}^{|y_i|}
 \log
-\frac{\pi_\theta(y_{i,t}\mid x,y_{i,<t})}
-{\pi_{\theta_{\text{old}}}(y_{i,t}\mid x,y_{i,<t})}
+\frac{\pi_\theta(y_{i,t}\mid x,y_{i,\lt t})}
+{\pi_{\theta_{\text{old}}}(y_{i,t}\mid x,y_{i,\lt t})}
 \right)
 $$
 
@@ -116,8 +116,8 @@ $$
 \frac{\pi_\theta(y\mid x)}{\pi_{\theta_{\text{old}}}(y\mid x)}
 =
 \prod_{t=1}^{|y|}
-\frac{\pi_\theta(y_t\mid x,y_{<t})}
-{\pi_{\theta_{\text{old}}}(y_t\mid x,y_{<t})}
+\frac{\pi_\theta(y_t\mid x,y_{\lt t})}
+{\pi_{\theta_{\text{old}}}(y_t\mid x,y_{\lt t})}
 $$
 
 长序列会导致乘积极大或极小，数值范围不稳定。取 $\frac{1}{|y|}$ 次方，相当于使用每 token 平均 log-ratio：
@@ -184,7 +184,7 @@ flowchart LR
 |---|---|---|
 | 主要动机 | 改善 GRPO 在长 CoT 的采样、裁剪、长度问题 | 解决 token-level ratio 与 sequence reward 粒度不匹配 |
 | 采样 | dynamic sampling 保证组内差异 | 仍是 group sampling，重点不在重采样 |
-| clipping | decoupled clip，$\varepsilon_{\text{high}} > \varepsilon_{\text{low}}$ | sequence-level clip |
+| clipping | decoupled clip，$\varepsilon_{\text{high}} \gt \varepsilon_{\text{low}}$ | sequence-level clip |
 | loss 粒度 | token-level PG loss | sequence-level objective |
 | 长度处理 | overlong reward shaping | ratio length normalization |
 | 典型卖点 | 训练信号密度、探索、长度稳定 | MoE 稳定、基础设施友好、粒度一致 |

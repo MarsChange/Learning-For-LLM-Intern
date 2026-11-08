@@ -94,7 +94,7 @@ $$
 实现时通常计算 sequence log-prob：
 
 $$
-\log\pi_\theta(y|x)=\sum_{t=1}^{|y|}\log\pi_\theta(y_t|x,y_{<t})
+\log\pi_\theta(y|x)=\sum_{t=1}^{|y|}\log\pi_\theta(y_t|x,y_{\lt t})
 $$
 
 可按长度做归一化，也可不做，取决于实现和任务。

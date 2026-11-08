@@ -65,11 +65,11 @@ $$
 
 $$
 r_{i,t}(\theta)=
-\frac{\pi_\theta(o_{i,t}|q,o_{i,<t})}
-{\pi_{\theta_{\text{old}}}(o_{i,t}|q,o_{i,<t})}
+\frac{\pi_\theta(o_{i,t}|q,o_{i,\lt t})}
+{\pi_{\theta_{\text{old}}}(o_{i,t}|q,o_{i,\lt t})}
 $$
 
-$\varepsilon_{\text{low}}$ 和 $\varepsilon_{\text{high}}$ 是解耦的上下裁剪边界，通常 $\varepsilon_{\text{high}} > \varepsilon_{\text{low}}$。
+$\varepsilon_{\text{low}}$ 和 $\varepsilon_{\text{high}}$ 是解耦的上下裁剪边界，通常 $\varepsilon_{\text{high}} \gt \varepsilon_{\text{low}}$。
 
 ## 四个关键技术
 
@@ -90,7 +90,7 @@ $$
 并让：
 
 $$
-\epsilon_{\text{high}} > \epsilon_{\text{low}}
+\epsilon_{\text{high}} \gt \epsilon_{\text{low}}
 $$
 
 直觉：
@@ -108,9 +108,9 @@ $$
 对于同一个 prompt 采样 G 个回答后，DAPO 希望组内既有正确也有错误：
 
 $$
-0 <
+0 \lt
 \left|\{o_i \mid \text{is\_equivalent}(a,o_i)\}\right|
-< G
+\lt G
 $$
 
 如果一组全对或全错，就重新采样，直到满足条件或达到最大重采样次数。
@@ -138,7 +138,7 @@ $$
 \sum_{i=1}^{G}\sum_{t=1}^{|o_i|}
 \min\left(
 \rho_{i,t}(\theta)\hat{A}_i,
-\operatorname{clip}\left(
+\mathrm{clip}\left(
 \rho_{i,t}(\theta),
 1-\varepsilon_{\text{low}},
 1+\varepsilon_{\text{high}}
@@ -151,14 +151,14 @@ $$
 
 $$
 \rho_{i,t}(\theta)=
-\frac{\pi_\theta(o_{i,t}\mid q,o_{i,<t})}
-{\pi_{\theta_{\text{old}}}(o_{i,t}\mid q,o_{i,<t})}
+\frac{\pi_\theta(o_{i,t}\mid q,o_{i,\lt t})}
+{\pi_{\theta_{\text{old}}}(o_{i,t}\mid q,o_{i,\lt t})}
 $$
 
 $$
 \hat{A}_i=
-\frac{R_i-\operatorname{mean}(R_1,\ldots,R_G)}
-{\operatorname{std}(R_1,\ldots,R_G)}
+\frac{R_i-\mathrm{mean}(R_1,\ldots,R_G)}
+{\mathrm{std}(R_1,\ldots,R_G)}
 $$
 
 这里 $R_i$ 是第 $i$ 条完整回答的 sequence-level reward，通常已经包含 correctness reward 和 overlong reward shaping。因为奖励是整条回答级别的，所以实际实现里常把同一个 $\hat{A}_i$ 广播给该回答的所有有效 token：
@@ -184,7 +184,7 @@ $$
 m_{i,t}
 \min\left(
 \rho_{i,t}(\theta)\hat{A}_i,
-\operatorname{clip}\left(
+\mathrm{clip}\left(
 \rho_{i,t}(\theta),
 1-\varepsilon_{\text{low}},
 1+\varepsilon_{\text{high}}
@@ -202,7 +202,7 @@ $$
 g_{i,t}(\theta)=
 \min\left(
 \rho_{i,t}(\theta)\hat{A}_i,
-\operatorname{clip}\left(
+\mathrm{clip}\left(
 \rho_{i,t}(\theta),
 1-\varepsilon_{\text{low}},
 1+\varepsilon_{\text{high}}

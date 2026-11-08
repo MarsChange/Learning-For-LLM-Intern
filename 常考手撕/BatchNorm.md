@@ -19,7 +19,7 @@ $$
 如果有仿射参数：
 
 $$
-\operatorname{out}_{i,j}=\gamma_j y_{i,j}+\beta_j
+\mathrm{out}_{i,j}=\gamma_j y_{i,j}+\beta_j
 $$
 
 这里实现训练阶段的 BatchNorm，不包含 running mean/var。
