@@ -113,8 +113,7 @@ flowchart TD
 如果直接用整条序列概率比：
 
 $$
-\frac{\pi_\theta(y\mid x)}{\pi_{\theta_{\text{old}}}(y\mid x)}
-=
+\frac{\pi_\theta(y\mid x)}{\pi_{\theta_{\text{old}}}(y\mid x)}=
 \prod_{t=1}^{|y|}
 \frac{\pi_\theta(y_t\mid x,y_{\lt t})}
 {\pi_{\theta_{\text{old}}}(y_t\mid x,y_{\lt t})}

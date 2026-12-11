@@ -178,8 +178,7 @@ $$
 
 $$
 \mathcal{L}_{\text{token}}(\theta)=
--
-\frac{1}{\sum_{i=1}^{G}\sum_{t}m_{i,t}}
+-\frac{1}{\sum_{i=1}^{G}\sum_{t}m_{i,t}}
 \sum_{i=1}^{G}\sum_t
 m_{i,t}
 \min\left(

@@ -124,8 +124,7 @@ $$
 其中：
 
 $$
-\ell_{i,t}
-=
+\ell_{i,t}=
 -\min\left(
 \rho_{i,t}\hat{A}_i,
 \text{clip}(\rho_{i,t},1-\epsilon,1+\epsilon)\hat{A}_i

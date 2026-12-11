@@ -109,8 +109,7 @@ $$
 
 $$
 l_{\text{new}}=
-e^{m_{\text{old}}-m_{\text{new}}}l_{\text{old}}
-+
+e^{m_{\text{old}}-m_{\text{new}}}l_{\text{old}}+
 e^{m_{\text{block}}-m_{\text{new}}}l_{\text{block}}
 $$
 

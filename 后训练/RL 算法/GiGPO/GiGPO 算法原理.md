@@ -135,10 +135,8 @@ $$
 GiGPO 的核心是构造更细粒度 advantage：
 
 $$
-\hat{A}_{i,t}^{\text{GiGPO}}
-=
-\text{OuterAdv}(\tau_i)
-+
+\hat{A}_{i,t}^{\text{GiGPO}}=
+\text{OuterAdv}(\tau_i)+
 \lambda \text{InnerAdv}(a_{i,t})
 $$
 

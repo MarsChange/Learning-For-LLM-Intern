@@ -70,8 +70,7 @@ $$
 p_\theta(y_w \succ y_l|x)=
 \sigma\left(
 \beta\left[
-\log\frac{\pi_\theta(y_w|x)}{\pi_{\text{ref}}(y_w|x)}
--
+\log\frac{\pi_\theta(y_w|x)}{\pi_{\text{ref}}(y_w|x)}-
 \log\frac{\pi_\theta(y_l|x)}{\pi_{\text{ref}}(y_l|x)}
 \right]
 \right)
@@ -84,8 +83,7 @@ $$
 -\mathbb{E}_{(x,y_w,y_l)}
 \log\sigma\left(
 \beta\left[
-\log\frac{\pi_\theta(y_w|x)}{\pi_{\text{ref}}(y_w|x)}
--
+\log\frac{\pi_\theta(y_w|x)}{\pi_{\text{ref}}(y_w|x)}-
 \log\frac{\pi_\theta(y_l|x)}{\pi_{\text{ref}}(y_l|x)}
 \right]
 \right)
@@ -126,8 +124,7 @@ DPO 优化的是：
 
 $$
 \Delta_\theta =
-\log\frac{\pi_\theta(y_w|x)}{\pi_{\text{ref}}(y_w|x)}
--
+\log\frac{\pi_\theta(y_w|x)}{\pi_{\text{ref}}(y_w|x)}-
 \log\frac{\pi_\theta(y_l|x)}{\pi_{\text{ref}}(y_l|x)}
 $$
 

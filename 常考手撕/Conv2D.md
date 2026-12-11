@@ -10,8 +10,7 @@ Y_{n,f,i,j}=
 \sum_{u=0}^{K_H-1}
 \sum_{v=0}^{K_W-1}
 X^{pad}_{n,c,i\cdot s+u,j\cdot s+v}
-W_{f,c,u,v}
-+ b_f
+W_{f,c,u,v}+b_f
 $$
 
 输出尺寸：

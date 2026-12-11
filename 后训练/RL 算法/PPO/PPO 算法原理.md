@@ -195,26 +195,31 @@ flowchart LR
 
 ## Value Loss 和 Entropy Bonus
 
-PPO 通常同时优化：
+PPO 可以把策略目标、价值误差和可选的熵奖励合成一个最大化目标：
 
 $$
-L(\theta)=
-L^{\text{CLIP}}(\theta)
-- c_1 L^{\text{VF}}(\theta)
-+ c_2 S[\pi_\theta](s)
+J_{\text{PPO}}(\theta,\psi)=L^{\text{CLIP}}(\theta)+\mathbb{E}_t\left[-c_1 L_t^{\text{VF}}(\psi)+c_2 S_\theta(s_t)\right]
 $$
 
-其中：
-
-- $L^{\text{VF}}$ 是 value function loss，用于训练 critic。
-- `S` 是 entropy bonus，鼓励探索，避免策略过早塌缩。
-- `c1/c2` 是权重。
-
-value loss：
+上文的 $L^{\text{CLIP}}$ 已经对采样步取平均。记 actor 的参数为 $\theta$，critic 的参数为 $\psi$。系数 $c_1$ 控制价值误差的权重，而 $c_2$ 控制熵奖励的权重。若优化器执行最小化，则训练损失取总目标的负值：
 
 $$
-L^{\text{VF}}=(V_\theta(s_t)-R_t)^2
+\mathcal{L}_{\text{PPO}}(\theta,\psi)=-J_{\text{PPO}}(\theta,\psi)
 $$
+
+每个采样步的 value loss 衡量 critic 的预测与目标回报 $R_t$ 的平方误差：
+
+$$
+L_t^{\text{VF}}(\psi)=\left(V_\psi(s_t)-R_t\right)^2
+$$
+
+在 LLM 中，动作就是下一个 token，熵奖励使用当前前缀上的整个词表分布：
+
+$$
+S_\theta(s_t)=-\sum_{a\in\mathcal{V}}\pi_\theta(a\mid s_t)\log\pi_\theta(a\mid s_t)
+$$
+
+熵越高，预测分布越不集中。设 $c_2=0$ 就是不使用熵奖励。
 
 ## GAE：优势估计
 
